@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0F1117;
+  --surface: #1C1F2A;
+  --border: #2A2D3A;
+  --teal: #3ECFB2;
+  --orange: #FF6B35;
+  --muted: #A0A8BF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Range input */
+input[type="range"] {
+  accent-color: var(--teal);
+}
+
+/* ── Utility classes used across pages ─────────────────────────── */
+@layer components {
+  .input-field {
+    @apply w-full bg-brand-bg border border-brand-border rounded-xl px-3 py-2.5 text-white text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-brand-teal
+           placeholder:text-brand-muted transition-all;
+  }
+
+  .label {
+    @apply block text-xs text-brand-muted font-medium mb-1;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl bg-brand-teal text-black font-semibold
+           hover:bg-brand-teal/90 transition-all;
+  }
+
+  .card-btn {
+    @apply bg-brand-surface border border-brand-border rounded-xl px-4 py-3
+           hover:border-brand-teal hover:bg-brand-teal/5 transition-all cursor-pointer;
+  }
+}
